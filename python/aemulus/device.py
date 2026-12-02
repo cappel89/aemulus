@@ -1,22 +1,36 @@
-from dataclasses import dataclass
+import abc
+from dataclasses import dataclass, field
 from typing import ClassVar
 
-from aemulus._rust._native import start_sim_server
+from mujoco import MjData, MjModel
+
+from aemulus._rust._native import ModelIdentifier, start_sim_server
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class Device:
     device_name: str
+    mjcf: str
+
     port: int
+    server_url: str
 
     address: str | None = None
     pos: tuple[float, float, float] | None = None
+    named_positions: dict[str, dict[str, float]] = field(default_factory=dict)
 
-    mjcf: ClassVar[str]
-    device_id: ClassVar[str]
+    def on_step(self, model: MjModel, data: MjData) -> None:
+        pass
 
-    def start_sim_server(self) -> None:
+
+@dataclass(frozen=True)
+class PredefinedDevice(Device):
+    device_id: ClassVar[ModelIdentifier]
+
+    def start_sim_server(self, sim_url: str) -> None:
         if self.address is not None:
             raise ValueError("address is not None, sim mode is disabled")
 
-        start_sim_server(self.device_name, self.device_id, self.port)
+        start_sim_server(
+            self.device_name, self.device_id, sim_url, self.server_url, self.port
+        )

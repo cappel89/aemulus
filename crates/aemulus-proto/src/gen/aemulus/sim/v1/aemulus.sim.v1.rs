@@ -22,5 +22,100 @@ pub struct SetActuatorRequest {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct SetActuatorResponse {
 }
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct StreamStateRequest {
+}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetModelRequest {
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetModelResponse {
+    #[prost(string, tag="1")]
+    pub xml: ::prost::alloc::string::String,
+    #[prost(map="string, bytes", tag="2")]
+    pub meshes: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::vec::Vec<u8>>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetEqualityRequest {
+    #[prost(string, tag="1")]
+    pub equality: ::prost::alloc::string::String,
+}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetEqualityResponse {
+    #[prost(bool, tag="1")]
+    pub active: bool,
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct Collision {
+    #[prost(string, tag="1")]
+    pub geom1: ::prost::alloc::string::String,
+    #[prost(string, tag="2")]
+    pub geom2: ::prost::alloc::string::String,
+    #[prost(double, repeated, tag="3")]
+    pub pos: ::prost::alloc::vec::Vec<f64>,
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct StreamStateResponse {
+    #[prost(double, repeated, tag="1")]
+    pub qpos: ::prost::alloc::vec::Vec<f64>,
+    #[prost(message, optional, tag="2")]
+    pub collision: ::core::option::Option<Collision>,
+}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ListDevicesRequest {
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct Device {
+    #[prost(string, tag="1")]
+    pub name: ::prost::alloc::string::String,
+    #[prost(uint32, tag="2")]
+    pub port: u32,
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListDevicesResponse {
+    #[prost(message, repeated, tag="1")]
+    pub devices: ::prost::alloc::vec::Vec<Device>,
+}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ResetRequest {
+}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ResetResponse {
+}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetTimeRequest {
+}
+/// The sim clock. Device servers use it for trajectories, reads, and timeouts, so a protocol
+/// behaves the same at every speed.
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct GetTimeResponse {
+    /// sim time in seconds since the start or the last reset
+    #[prost(double, tag="1")]
+    pub time: f64,
+    /// sim seconds per real second
+    #[prost(double, tag="2")]
+    pub speed: f64,
+}
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct SetSpeedRequest {
+    /// sim seconds per real second, more than 0. 1 is real time.
+    #[prost(double, tag="1")]
+    pub speed: f64,
+}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct SetSpeedResponse {
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetSensorRequest {
+    /// for example "fridge/slot_3"
+    #[prost(string, tag="1")]
+    pub sensor: ::prost::alloc::string::String,
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetSensorResponse {
+    /// a touch sensor has one value: the normal force in N, 0 when nothing touches
+    #[prost(double, repeated, tag="1")]
+    pub values: ::prost::alloc::vec::Vec<f64>,
+}
 include!("aemulus.sim.v1.tonic.rs");
 // @@protoc_insertion_point(module)

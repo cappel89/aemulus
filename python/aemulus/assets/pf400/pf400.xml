@@ -7,6 +7,9 @@
      Meshes: scripts/pf400_meshes.py makes them. Each mesh is convex, so it is also the collision shape.
      Masses and link cross-sections are estimates, not vendor CAD values. -->
 <mujoco model="pf400">
+  <custom>
+    <text name="tools" data="gripper finger_left finger_right"/>
+  </custom>
   <compiler angle="degree" autolimits="true" meshdir="meshes"/>
 
   <default>
@@ -63,11 +66,11 @@
 
               <body name="finger_left" pos="0.0682 0.043 -0.045" gravcomp="1">
                 <joint name="finger_left" type="slide" axis="0 1 0" range="0 0.03"/>
-                <geom name="finger_left" mesh="finger" material="pf400_dark" mass="0.05" friction="1.5"/>
+                <geom name="finger_left" mesh="finger" material="pf400_dark" mass="0.05" friction="1.5 0.01" condim="4"/>
               </body>
               <body name="finger_right" pos="0.0682 -0.043 -0.045" gravcomp="1">
                 <joint name="finger_right" type="slide" axis="0 -1 0" range="0 0.03"/>
-                <geom name="finger_right" mesh="finger" material="pf400_dark" mass="0.05" friction="1.5"/>
+                <geom name="finger_right" mesh="finger" material="pf400_dark" mass="0.05" friction="1.5 0.01" condim="4"/>
               </body>
             </body>
           </body>

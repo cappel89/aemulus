@@ -18,7 +18,83 @@ message SetActuatorRequest {
 
 message SetActuatorResponse {}
 
+message StreamStateRequest {}
+
+message GetModelRequest {}
+
+message GetModelResponse {
+  string xml = 1;
+  map<string, bytes> meshes = 2;
+}
+
+message GetEqualityRequest {
+  string equality = 1;
+}
+
+message GetEqualityResponse {
+  bool active = 1;
+}
+
+
+message Collision {
+  string geom1 = 1;
+  string geom2 = 2;
+  repeated double pos = 3;
+}
+
+message StreamStateResponse {
+  repeated double qpos = 1;
+  Collision collision = 2;
+}
+
+message ListDevicesRequest {}
+
+message Device {
+  string name = 1;
+  uint32 port = 2;
+}
+
+message ListDevicesResponse {
+  repeated Device devices = 1;
+}
+
+
+message ResetRequest {}
+
+message ResetResponse {}
+
+message GetTimeRequest {}
+
+// The sim clock. Device servers use it for trajectories, reads, and timeouts, so a protocol
+// behaves the same at every speed.
+message GetTimeResponse {
+  double time = 1;   // sim time in seconds since the start or the last reset
+  double speed = 2;  // sim seconds per real second
+}
+
+message SetSpeedRequest {
+  double speed = 1;  // sim seconds per real second, more than 0. 1 is real time.
+}
+
+message SetSpeedResponse {}
+
+message GetSensorRequest {
+  string sensor = 1;  // for example "fridge/slot_3"
+}
+
+message GetSensorResponse {
+  repeated double values = 1;  // a touch sensor has one value: the normal force in N, 0 when nothing touches
+}
+
 service SimService {
   rpc GetJoint(GetJointRequest) returns (GetJointResponse);
   rpc SetActuator(SetActuatorRequest) returns (SetActuatorResponse);
+  rpc StreamState(StreamStateRequest) returns (stream StreamStateResponse);
+  rpc GetModel(GetModelRequest) returns (GetModelResponse);
+  rpc GetEquality(GetEqualityRequest) returns (GetEqualityResponse);
+  rpc ListDevices(ListDevicesRequest) returns (ListDevicesResponse);
+  rpc Reset(ResetRequest) returns (ResetResponse);
+  rpc GetTime(GetTimeRequest) returns (GetTimeResponse);
+  rpc SetSpeed(SetSpeedRequest) returns (SetSpeedResponse);
+  rpc GetSensor(GetSensorRequest) returns (GetSensorResponse);
 }

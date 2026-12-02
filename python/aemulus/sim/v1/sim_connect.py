@@ -19,10 +19,10 @@ from connectrpc.server import ConnectASGIApplication, ConnectWSGIApplication, DE
 from protobuf import DescService
 
 from . import sim_pb
-from .sim_pb import GetJointRequest, GetJointResponse, SetActuatorRequest, SetActuatorResponse
+from .sim_pb import GetEqualityRequest, GetEqualityResponse, GetJointRequest, GetJointResponse, GetModelRequest, GetModelResponse, GetSensorRequest, GetSensorResponse, GetTimeRequest, GetTimeResponse, ListDevicesRequest, ListDevicesResponse, ResetRequest, ResetResponse, SetActuatorRequest, SetActuatorResponse, SetSpeedRequest, SetSpeedResponse, StreamStateRequest, StreamStateResponse
 
 if TYPE_CHECKING:
-    from collections.abc import AsyncGenerator, Iterable, Mapping
+    from collections.abc import AsyncGenerator, AsyncIterator, Iterable, Iterator, Mapping
 
     from connectrpc.codec import Codec
     from connectrpc.compression import Compression
@@ -35,6 +35,30 @@ class SimService(Protocol):
         raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
 
     async def set_actuator(self, request: SetActuatorRequest, ctx: RequestContext[SetActuatorRequest, SetActuatorResponse], /) -> SetActuatorResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    def stream_state(self, request: StreamStateRequest, ctx: RequestContext[StreamStateRequest, StreamStateResponse], /) -> AsyncIterator[StreamStateResponse]:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    async def get_model(self, request: GetModelRequest, ctx: RequestContext[GetModelRequest, GetModelResponse], /) -> GetModelResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    async def get_equality(self, request: GetEqualityRequest, ctx: RequestContext[GetEqualityRequest, GetEqualityResponse], /) -> GetEqualityResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    async def list_devices(self, request: ListDevicesRequest, ctx: RequestContext[ListDevicesRequest, ListDevicesResponse], /) -> ListDevicesResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    async def reset(self, request: ResetRequest, ctx: RequestContext[ResetRequest, ResetResponse], /) -> ResetResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    async def get_time(self, request: GetTimeRequest, ctx: RequestContext[GetTimeRequest, GetTimeResponse], /) -> GetTimeResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    async def set_speed(self, request: SetSpeedRequest, ctx: RequestContext[SetSpeedRequest, SetSpeedResponse], /) -> SetSpeedResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    async def get_sensor(self, request: GetSensorRequest, ctx: RequestContext[GetSensorRequest, GetSensorResponse], /) -> GetSensorResponse:
         raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
 
     @classmethod
@@ -76,6 +100,94 @@ class SimServiceASGIApplication(ConnectASGIApplication[SimService]):
                         stream_type=StreamType.UNARY,
                     ),
                     function=svc.set_actuator,
+                ),
+                "/aemulus.sim.v1.SimService/StreamState": Endpoint.server_stream(
+                    method=MethodInfo(
+                        name="StreamState",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=StreamStateRequest,
+                        output=StreamStateResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.SERVER_STREAM,
+                    ),
+                    function=svc.stream_state,
+                ),
+                "/aemulus.sim.v1.SimService/GetModel": Endpoint.unary(
+                    method=MethodInfo(
+                        name="GetModel",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=GetModelRequest,
+                        output=GetModelResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=svc.get_model,
+                ),
+                "/aemulus.sim.v1.SimService/GetEquality": Endpoint.unary(
+                    method=MethodInfo(
+                        name="GetEquality",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=GetEqualityRequest,
+                        output=GetEqualityResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=svc.get_equality,
+                ),
+                "/aemulus.sim.v1.SimService/ListDevices": Endpoint.unary(
+                    method=MethodInfo(
+                        name="ListDevices",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=ListDevicesRequest,
+                        output=ListDevicesResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=svc.list_devices,
+                ),
+                "/aemulus.sim.v1.SimService/Reset": Endpoint.unary(
+                    method=MethodInfo(
+                        name="Reset",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=ResetRequest,
+                        output=ResetResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=svc.reset,
+                ),
+                "/aemulus.sim.v1.SimService/GetTime": Endpoint.unary(
+                    method=MethodInfo(
+                        name="GetTime",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=GetTimeRequest,
+                        output=GetTimeResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=svc.get_time,
+                ),
+                "/aemulus.sim.v1.SimService/SetSpeed": Endpoint.unary(
+                    method=MethodInfo(
+                        name="SetSpeed",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=SetSpeedRequest,
+                        output=SetSpeedResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=svc.set_speed,
+                ),
+                "/aemulus.sim.v1.SimService/GetSensor": Endpoint.unary(
+                    method=MethodInfo(
+                        name="GetSensor",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=GetSensorRequest,
+                        output=GetSensorResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=svc.get_sensor,
                 ),
             },
             interceptors=interceptors,
@@ -131,12 +243,196 @@ class SimServiceClient(ConnectClient):
             headers=headers,
             timeout_ms=timeout_ms,
         )
+    def stream_state(
+        self,
+        request: StreamStateRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> AsyncIterator[StreamStateResponse]:
+        return self.execute_server_stream(
+            request=request,
+            method=MethodInfo(
+                name="StreamState",
+                service_name="aemulus.sim.v1.SimService",
+                input=StreamStateRequest,
+                output=StreamStateResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.SERVER_STREAM,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    async def get_model(
+        self,
+        request: GetModelRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> GetModelResponse:
+        return await self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="GetModel",
+                service_name="aemulus.sim.v1.SimService",
+                input=GetModelRequest,
+                output=GetModelResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    async def get_equality(
+        self,
+        request: GetEqualityRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> GetEqualityResponse:
+        return await self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="GetEquality",
+                service_name="aemulus.sim.v1.SimService",
+                input=GetEqualityRequest,
+                output=GetEqualityResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    async def list_devices(
+        self,
+        request: ListDevicesRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> ListDevicesResponse:
+        return await self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="ListDevices",
+                service_name="aemulus.sim.v1.SimService",
+                input=ListDevicesRequest,
+                output=ListDevicesResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    async def reset(
+        self,
+        request: ResetRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> ResetResponse:
+        return await self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="Reset",
+                service_name="aemulus.sim.v1.SimService",
+                input=ResetRequest,
+                output=ResetResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    async def get_time(
+        self,
+        request: GetTimeRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> GetTimeResponse:
+        return await self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="GetTime",
+                service_name="aemulus.sim.v1.SimService",
+                input=GetTimeRequest,
+                output=GetTimeResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    async def set_speed(
+        self,
+        request: SetSpeedRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> SetSpeedResponse:
+        return await self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="SetSpeed",
+                service_name="aemulus.sim.v1.SimService",
+                input=SetSpeedRequest,
+                output=SetSpeedResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    async def get_sensor(
+        self,
+        request: GetSensorRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> GetSensorResponse:
+        return await self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="GetSensor",
+                service_name="aemulus.sim.v1.SimService",
+                input=GetSensorRequest,
+                output=GetSensorResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
 
 class SimServiceSync(Protocol):
     def get_joint(self, request: GetJointRequest, ctx: RequestContext[GetJointRequest, GetJointResponse], /) -> GetJointResponse:
         raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
 
     def set_actuator(self, request: SetActuatorRequest, ctx: RequestContext[SetActuatorRequest, SetActuatorResponse], /) -> SetActuatorResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    def stream_state(self, request: StreamStateRequest, ctx: RequestContext[StreamStateRequest, StreamStateResponse], /) -> Iterator[StreamStateResponse]:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    def get_model(self, request: GetModelRequest, ctx: RequestContext[GetModelRequest, GetModelResponse], /) -> GetModelResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    def get_equality(self, request: GetEqualityRequest, ctx: RequestContext[GetEqualityRequest, GetEqualityResponse], /) -> GetEqualityResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    def list_devices(self, request: ListDevicesRequest, ctx: RequestContext[ListDevicesRequest, ListDevicesResponse], /) -> ListDevicesResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    def reset(self, request: ResetRequest, ctx: RequestContext[ResetRequest, ResetResponse], /) -> ResetResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    def get_time(self, request: GetTimeRequest, ctx: RequestContext[GetTimeRequest, GetTimeResponse], /) -> GetTimeResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    def set_speed(self, request: SetSpeedRequest, ctx: RequestContext[SetSpeedRequest, SetSpeedResponse], /) -> SetSpeedResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
+
+    def get_sensor(self, request: GetSensorRequest, ctx: RequestContext[GetSensorRequest, GetSensorResponse], /) -> GetSensorResponse:
         raise ConnectError(Code.UNIMPLEMENTED, 'Not implemented')
 
     @classmethod
@@ -176,6 +472,94 @@ class SimServiceWSGIApplication(ConnectWSGIApplication):
                         stream_type=StreamType.UNARY,
                     ),
                     function=service.set_actuator,
+                ),
+                "/aemulus.sim.v1.SimService/StreamState": EndpointSync.server_stream(
+                    method=MethodInfo(
+                        name="StreamState",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=StreamStateRequest,
+                        output=StreamStateResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.SERVER_STREAM,
+                    ),
+                    function=service.stream_state,
+                ),
+                "/aemulus.sim.v1.SimService/GetModel": EndpointSync.unary(
+                    method=MethodInfo(
+                        name="GetModel",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=GetModelRequest,
+                        output=GetModelResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=service.get_model,
+                ),
+                "/aemulus.sim.v1.SimService/GetEquality": EndpointSync.unary(
+                    method=MethodInfo(
+                        name="GetEquality",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=GetEqualityRequest,
+                        output=GetEqualityResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=service.get_equality,
+                ),
+                "/aemulus.sim.v1.SimService/ListDevices": EndpointSync.unary(
+                    method=MethodInfo(
+                        name="ListDevices",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=ListDevicesRequest,
+                        output=ListDevicesResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=service.list_devices,
+                ),
+                "/aemulus.sim.v1.SimService/Reset": EndpointSync.unary(
+                    method=MethodInfo(
+                        name="Reset",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=ResetRequest,
+                        output=ResetResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=service.reset,
+                ),
+                "/aemulus.sim.v1.SimService/GetTime": EndpointSync.unary(
+                    method=MethodInfo(
+                        name="GetTime",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=GetTimeRequest,
+                        output=GetTimeResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=service.get_time,
+                ),
+                "/aemulus.sim.v1.SimService/SetSpeed": EndpointSync.unary(
+                    method=MethodInfo(
+                        name="SetSpeed",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=SetSpeedRequest,
+                        output=SetSpeedResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=service.set_speed,
+                ),
+                "/aemulus.sim.v1.SimService/GetSensor": EndpointSync.unary(
+                    method=MethodInfo(
+                        name="GetSensor",
+                        service_name="aemulus.sim.v1.SimService",
+                        input=GetSensorRequest,
+                        output=GetSensorResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
+                    ),
+                    function=service.get_sensor,
                 ),
             },
             interceptors=interceptors,
@@ -225,6 +609,166 @@ class SimServiceClientSync(ConnectClientSync):
                 service_name="aemulus.sim.v1.SimService",
                 input=SetActuatorRequest,
                 output=SetActuatorResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    def stream_state(
+        self,
+        request: StreamStateRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> Iterator[StreamStateResponse]:
+        return self.execute_server_stream(
+            request=request,
+            method=MethodInfo(
+                name="StreamState",
+                service_name="aemulus.sim.v1.SimService",
+                input=StreamStateRequest,
+                output=StreamStateResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.SERVER_STREAM,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    def get_model(
+        self,
+        request: GetModelRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> GetModelResponse:
+        return self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="GetModel",
+                service_name="aemulus.sim.v1.SimService",
+                input=GetModelRequest,
+                output=GetModelResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    def get_equality(
+        self,
+        request: GetEqualityRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> GetEqualityResponse:
+        return self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="GetEquality",
+                service_name="aemulus.sim.v1.SimService",
+                input=GetEqualityRequest,
+                output=GetEqualityResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    def list_devices(
+        self,
+        request: ListDevicesRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> ListDevicesResponse:
+        return self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="ListDevices",
+                service_name="aemulus.sim.v1.SimService",
+                input=ListDevicesRequest,
+                output=ListDevicesResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    def reset(
+        self,
+        request: ResetRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> ResetResponse:
+        return self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="Reset",
+                service_name="aemulus.sim.v1.SimService",
+                input=ResetRequest,
+                output=ResetResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    def get_time(
+        self,
+        request: GetTimeRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> GetTimeResponse:
+        return self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="GetTime",
+                service_name="aemulus.sim.v1.SimService",
+                input=GetTimeRequest,
+                output=GetTimeResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    def set_speed(
+        self,
+        request: SetSpeedRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> SetSpeedResponse:
+        return self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="SetSpeed",
+                service_name="aemulus.sim.v1.SimService",
+                input=SetSpeedRequest,
+                output=SetSpeedResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+    def get_sensor(
+        self,
+        request: GetSensorRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None, 
+        timeout_ms: int | None = None,
+    ) -> GetSensorResponse:
+        return self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="GetSensor",
+                service_name="aemulus.sim.v1.SimService",
+                input=GetSensorRequest,
+                output=GetSensorResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
                 stream_type=StreamType.UNARY,
             ),

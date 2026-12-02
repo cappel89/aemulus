@@ -1,6 +1,6 @@
 [project]
 name = "aemulus"
-version = "0.0.3"
+version = "0.3.0"
 description = "A digital twin for lab automation (early work in progress)"
 license = "PolyForm-Noncommercial-1.0.0"
 readme = "README.md"
@@ -14,6 +14,7 @@ dependencies = [
     "jaxtyping>=0.3.11",
     "loguru>=0.8.0",
     "protobuf-py>=0.7.0",
+    "pyyaml>=6.0.4",
     "typed-mujoco",
 ]
 
@@ -34,3 +35,9 @@ dev = [
     "protoc-gen-connectrpc>=0.13.0",
     "protoc-gen-py>=0.7.0",
 ]
+
+[tool.ty.rules]
+possibly-missing-attribute = "ignore"
+
+[tool.ty.src]
+exclude = ["scripts"]
